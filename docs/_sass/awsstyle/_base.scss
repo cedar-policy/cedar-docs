@@ -1,6 +1,7 @@
 // Styles shared by the dark (awsstyle) and light (awsstyle-light) color schemes.
 // A color scheme must define the following variables before importing this file:
 //   $aws-body-text-color, $aws-heading-color, $aws-inline-code-background,
+//   $aws-code-block-background, $aws-code-block-border,
 //   $aws-nav-category-color, $aws-nav-link-color, $aws-nav-active-color
 
 $body-font-family: "Amazon Ember", system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Segoe UI Emoji" !default;
@@ -112,6 +113,13 @@ blockquote .warning {
 }
 :not(pre, figure) > code {
 	background: $aws-inline-code-background;
+}
+
+// Code blocks are colored by highlight.js (js/github.min.css), whose white
+// background would blend into a white page.
+pre > code.hljs {
+	background: $aws-code-block-background;
+	border: $aws-code-block-border;
 }
 
 
