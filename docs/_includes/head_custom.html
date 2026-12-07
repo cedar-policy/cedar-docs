@@ -3,14 +3,10 @@
 <script src="/js/highlight.min.js"></script>
 <script src="/js/hljs-cedar.min.js"></script>
 <script>hljs.registerLanguage("cedar", hljsCedar);hljs.registerLanguage("cedarschema", hljsCedarschema);hljs.highlightAll();</script>
+<link rel="stylesheet" id="theme-light" href="{{ '/assets/css/just-the-docs-awsstyle-light.css' | relative_url }}" media="(prefers-color-scheme: light)">
 <script>
   /* Light/dark theme: follows the OS preference (dark if unknown) until the visitor picks one; the choice is kept in localStorage. */
   (function () {
-    var themeStylesheets = {
-      dark: "{{ '/assets/css/just-the-docs-default.css' | relative_url }}",
-      light: "{{ '/assets/css/just-the-docs-awsstyle-light.css' | relative_url }}"
-    };
-
     function systemTheme() {
       try {
         return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
@@ -33,29 +29,13 @@
       return document.documentElement.getAttribute("data-theme") || "dark";
     }
 
-    var THEME_LINK = 'link[rel="stylesheet"][href$="just-the-docs-default.css"], link[rel="stylesheet"][href$="just-the-docs-awsstyle-light.css"]';
+    var darkLink = document.querySelector('link[rel="stylesheet"][href$="just-the-docs-default.css"]');
+    var lightLink = document.getElementById("theme-light");
 
-    /* Switch stylesheets without a flash: the new one is added next to the old one,
-       and the old one is removed only once the new one has loaded. */
-    function applyTheme(theme, onReady) {
+    function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
-      var link = document.querySelector(THEME_LINK);
-      if (!link || link.getAttribute("href") === themeStylesheets[theme]) {
-        if (onReady) { onReady(); }
-        return;
-      }
-      var next = link.cloneNode(false);
-      next.setAttribute("href", themeStylesheets[theme]);
-      var done = false;
-      function finish() {
-        if (done) { return; }
-        done = true;
-        if (link.parentNode) { link.parentNode.removeChild(link); }
-        if (onReady) { onReady(); }
-      }
-      next.addEventListener("load", finish);
-      next.addEventListener("error", finish);
-      link.parentNode.insertBefore(next, link.nextSibling);
+      if (darkLink) { darkLink.media = theme === "dark" ? "all" : "not all"; }
+      lightLink.media = theme === "light" ? "all" : "not all";
     }
 
     function updateToggle() {
@@ -66,21 +46,7 @@
       button.setAttribute("aria-label", "Switch to " + next + " mode");
     }
 
-    /* On first load, hide the page until the right stylesheet is in place, so a visitor
-       whose theme differs from the default never sees the default theme first. */
-    var initialTheme = storedTheme();
-    var hider = null;
-    function reveal() {
-      if (hider && hider.parentNode) { hider.parentNode.removeChild(hider); }
-      hider = null;
-    }
-    if (initialTheme !== "dark") {
-      hider = document.createElement("style");
-      hider.textContent = "html{visibility:hidden}";
-      document.head.appendChild(hider);
-      window.setTimeout(reveal, 3000); /* never leave the page hidden if the load stalls */
-    }
-    applyTheme(initialTheme, reveal);
+    applyTheme(storedTheme());
 
     document.addEventListener("DOMContentLoaded", function () {
       var button = document.getElementById("theme-toggle");
