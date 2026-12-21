@@ -57,7 +57,7 @@ Developers must understand how the results of evaluating individual policies are
 For more information, see [Request authorization discussion](../auth/authorization.html#request-authorization-discussion).
 ### Validating your Cedar policies against your schema {#security-validate-against-schema}
 
-Cedar users can check that policies are consistent with a *schema*. The schema defines the expected structure and type of Cedar entities represented in requests. In particular, the schema defines the set of entity types and how they are used (as actions, principals, or resources), how entities can be grouped into a hierarchy, and what attributes the entities have. Users can validate a policy before adding it to the store. By providing a schema, policies that pass validation don't result in runtime errors when they are run against schema-compliant entities and requests.
+Cedar users can check that policies are consistent with a *schema*. The schema defines the expected structure and type of Cedar entities represented in requests. In particular, the schema defines the set of entity types and how they are used (as actions, principals, or resources), how entities can be grouped into a hierarchy, and what attributes the entities have. Users can validate a policy before adding it to the store. By providing a schema, policies that pass validation avoid most kinds of runtime errors when they are run against schema-compliant entities and requests. A few errors, such as integer overflow, missing entities, and exceeding the recursion limit, are not precluded; see [Benefits of validation and schemas](../policies/validation.html#validation-benefits-of-schema).
 
 The Cedar validator can detect the many types of bugs, including the following:
 
@@ -90,7 +90,7 @@ Some security best practices for applications that use Cedar are as follows:
   + While all Cedar policies are guaranteed to terminate, a malicious user could attempt to submit very lengthy policies, incurring either storage or performance costs. If you are evaluating arbitrary Cedar policies, we recommend that you put a length limit in place.
   + Cedar provides authorization &ndash; determining what an authenticated user can do. However, Cedar does ***not*** perform authentication &ndash; verifying the identity of the users who attempt to access your application. You application must provide authentication services separately and then proceed with authorization of only successfully authenticated users.
 
-+ Write a schema and have Cedar validate it to ensure your authorization policies don't encounter runtime errors.
++ Write a schema and have Cedar validate it to ensure your authorization policies avoid most kinds of runtime errors.
 
 + Put all authorization logic in your Cedar policies. Don’t spread authorization logic around different locations in your application.
 
