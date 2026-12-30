@@ -27,8 +27,9 @@ Tokens are defined using regular expressions:
 + A tilde `~` represents the complement of the following element.
 + A hyphen `-` represents difference.
 + Single quotation marks `' '` surround elements that must be entered literally as shown.
++ `LF` and `CR` represent the line feed (U+000A) and carriage return (U+000D) characters.
 
-The grammar ignores whitespace and comments.
+The grammar ignores [whitespace](#grammar-whitespace) and [comments](#grammar-comment) between tokens.
 
 ## `Policy` {#grammar-policy}
 
@@ -139,7 +140,9 @@ Mult ::= Unary { '*' Unary}
 ## `Unary` {#grammar-unary}
 
 ```
-Unary ::= ['!' | '-']x4 Member
+Unary ::= Member
+        | '!' ['!' ['!' ['!']]] Member
+        | '-' ['-' ['-' ['-']]] Member
 ```
 
 ## `Member` {#grammar-member}
@@ -255,8 +258,10 @@ BOOL ::= 'true' | 'false'
 ## `INT` {#grammar-int}
 
 ```
-INT ::= '-'? ['0'-'9']+
+INT ::= ['0'-'9']+
 ```
+
+An `INT` from 0 to 9223372036854775807 can appear anywhere the grammar allows an `INT`. The `INT` 9223372036854775808 can appear only as the operand of a unary `-`.
 
 ## `RESERVED` {#grammar-reserved}
 
@@ -268,4 +273,18 @@ RESERVED ::= BOOL | 'if' | 'then' | 'else' | 'in' | 'like' | 'has' | 'is' | '__c
 
 ```
 VAR ::= 'principal' | 'action' | 'resource' | 'context'
+```
+
+## `WHITESPC` {#grammar-whitespace}
+
+```
+WHITESPC ::= Unicode whitespace
+```
+
+For the complete list of whitespace characters, see the White_Space property in [PropList.txt](https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt) in the Unicode Character Database.
+
+## `COMMENT` {#grammar-comment}
+
+```
+COMMENT ::= '//' ~[LF CR]*
 ```
