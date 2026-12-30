@@ -28,6 +28,8 @@ Tokens are defined using regular expressions:
 + `*` , `+` , and `?` designate zero or more, one or more, and zero or one occurrences, respectively.
 + `~` designates complement.
 + `-` designates difference.
++ Single quotation marks `' '` surround elements that must be entered literally as shown.
++ `LF` and `CR` designate the line feed (U+000A) and carriage return (U+000D) characters.
 
 The grammar adopts the same string escaping rules as the [Cedar policy grammar](../policies/syntax-grammar.html).
 
@@ -68,6 +70,6 @@ TYPENAME  := IDENT - TYPERESERVED
 STR       := Fully-escaped Unicode surrounded by '"'s
 PRIMTYPE  := 'Long' | 'String' | 'Bool'
 WHITESPC  := Unicode whitespace
-COMMENT   := '//' ~NEWLINE* NEWLINE
+COMMENT   := '//' ~[LF CR]*
 TYPERESERVED  := 'Bool' | 'Boolean' | 'Entity' | 'Extension' | 'Long' | 'Record' | 'Set' | 'String'
 ```
